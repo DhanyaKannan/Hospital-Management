@@ -1,0 +1,251 @@
+.bedboard-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.bed-summary-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.bed-legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.legend-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.legend-available .legend-dot {
+  background: var(--status-success);
+}
+.legend-occupied .legend-dot {
+  background: var(--status-danger);
+}
+.legend-cleaning .legend-dot {
+  background: var(--status-warning);
+}
+.legend-reserved .legend-dot {
+  background: var(--status-info);
+}
+
+.bed-total-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* 3-Day Forecast */
+.forecast-grid {
+  padding: 16px 20px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.forecast-day-tile {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-color);
+}
+
+.forecast-day-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.forecast-day-date {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.forecast-free-count {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.forecast-discharge-meta {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+/* Wards & Bed Tiles */
+.wards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.beds-grid {
+  padding: 18px 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: 12px;
+}
+
+.bed-tile {
+  text-align: left;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-color);
+  background: var(--bg-surface);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.bed-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.bed-available {
+  border-color: rgba(22, 163, 74, 0.45);
+  background: var(--status-success-bg);
+}
+
+.bed-occupied {
+  border-color: rgba(220, 38, 38, 0.45);
+  background: var(--status-danger-bg);
+}
+
+.bed-cleaning {
+  border-color: rgba(217, 119, 6, 0.55);
+  background: var(--status-warning-bg);
+}
+
+.bed-cleaning-alert {
+  border-color: var(--status-warning);
+  border-width: 2px;
+}
+
+.bed-reserved {
+  border-color: rgba(2, 132, 199, 0.45);
+  background: var(--status-info-bg);
+}
+
+.bed-tile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.bed-number {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.bed-tile-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.bed-patient-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.bed-sub-info {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.cleaning-overdue-tag {
+  font-weight: 700;
+  color: var(--status-danger-text);
+}
+
+/* Bed Modal */
+.bed-modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bed-modal-status-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-weight: 500;
+}
+
+.bed-occupied-box {
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-color);
+}
+
+.bed-occupied-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.bed-occupied-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.bed-section-heading {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.bed-status-btns {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.bed-admit-section {
+  padding-top: 14px;
+  border-top: 1px solid var(--border-color);
+}
+
+@media (max-width: 680px) {
+  .forecast-grid {
+    grid-template-columns: 1fr;
+  }
+}
